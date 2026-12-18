@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Chores">
+<meta name="theme-color" content="#FFF6E9">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEq0lEQVR4Xu3cPVIbSxSGYeFiKd4FW3FCDiExRUzIArwa74KcbTiYKpUKIWnO6T6//T7hLbCsnvd+Mzbgu6c/XwfgJ784FlxCHCAOyLEcYDkgx3KA5YAcywGWA3IsB1gOyLEcYDkgx3KA5YAcywGWA3IsB1gOyLEcYDkgx3KA5YAcywGWA3IsB1gOyLEcYDkgdy//lAAfL68Br2rs+f3N+BVG3aX9JxhaBnFJzlAyxrFUFqeyJZIojmWbOJekkix/WqGMU0lOI345khxETrETErwclHFd7PlExhH7zqsIPKWwOALfczlRZxUTR9S7rSvkxALiCHmfDfifm3cc/u+wE+fTc43D+b215HmGfnF4vqve3E7SLw6U4xSHW+yL8DlPjzh83slqHE7VIw4URRy4yDwOh/VblvXZmseBumzjsE4bpidsGwdKIw7EPZCiLsPlML0d4sjunA3jQHXEAZ45IMdygOWAHMsBliPOw+Nn3IsPYTlsbWUU7YM4DJ02UbEP4vDz8PhZKxHisHKpg0J9EIeJ6wVU6YM45ttz7fd8TDjimGz/Vc//CEIcwfbH5I84ZtJdad1nOSCOadTX+N/f39N+E1MRxxz9yjgciGMGdRnJsRyR0t5QNsQxSj0bycsgjlGNyyCOIb3LIA49dRmF8MyhMVJG/keNI+JwVagMbisa6tmoVQZxiK1TBnHILFUGcQioy6iLB1Jz5R41+vxpxed/aPWr1C2j/G3F50eG1iyjdhw+PzK0bBmF4zi/ZuqreIXFr1lIyQfS/D8vVPpRo/ADqdvPC6lno0cZxW4rO3/QQ31RT6l/kTZlVIpDfbUU1K/VqYwycUivlvTjp2xGPwUeSHVXWvdZI5rNRoHlGLnGis9VfMqmXxkF4hg8dNHFFn3wqcHfZFoFbiuDR7/zku/8sHODv73MCsQxPto3L/zND1hTjTgc+tBpPBsFnjkm3tqn/6V77zKKxWGxH+obSvsy6sUxbsoX+lcoo2Qc4xfG51uEGijzQDrx4WPw35ser7OKknGMP3yorVNGydvKkf918n/FWFWXY+N5tTxfK4nacbj1sWAZtW8rgfeXRZRfDof7y5qz0WQ5TPtYtoxWcVg8f6xcRrc45vaxeBkN45jbx+KaPJBOx2z0XI7x8aCMTdvlUF9g9Sf20zYO3X5QxqnOcej6wFHzOER9MBvf9I9jZx+UcW6JOG72QRk/uv/5P3e0FfDt283J4oq7pz9fdiV8vLza/eLYPL+/GR3FKrcVKBAHLiIOBMVhdzuE9QNH56+tYJz5bYXxsGN9tuZxoC7iQNADqcND07Ks7yl+D6QO72QpPufJbQWhtxVuLnP5zIbfbYU+ZnErwzsO0y8hrsCzjIA46EPNuYyYOOhDwb+MsDjoQySkjMg46GOnqDKC46CPmwLLOByMv4d0P77b9JvYLDZZ/oY0w1nkkeQ0bL/7XGfZFUnSxFHGODZLJZIti03eOE61DCVnEKdqxIEQWR5IkRBx4CLiAHFAjuUAywE5lgMsB+RYDrAckGM5wHJAjuUAywE5lgMsB+RYDrAckGM5wHJAjuUAywE5lgMsB+RYDrAckGM5wHJA7j+WF2DE0dm/HgAAAABJRU5ErkJggg==">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEq0lEQVR4Xu3cPVIbSxSGYeFiKd4FW3FCDiExRUzIArwa74KcbTiYKpUKIWnO6T6//T7hLbCsnvd+Mzbgu6c/XwfgJ784FlxCHCAOyLEcYDkgx3KA5YAcywGWA3IsB1gOyLEcYDkgx3KA5YAcywGWA3IsB1gOyLEcYDkgx3KA5YAcywGWA3IsB1gOyLEcYDkgdy//lAAfL68Br2rs+f3N+BVG3aX9JxhaBnFJzlAyxrFUFqeyJZIojmWbOJekkix/WqGMU0lOI345khxETrETErwclHFd7PlExhH7zqsIPKWwOALfczlRZxUTR9S7rSvkxALiCHmfDfifm3cc/u+wE+fTc43D+b215HmGfnF4vqve3E7SLw6U4xSHW+yL8DlPjzh83slqHE7VIw4URRy4yDwOh/VblvXZmseBumzjsE4bpidsGwdKIw7EPZCiLsPlML0d4sjunA3jQHXEAZ45IMdygOWAHMsBliPOw+Nn3IsPYTlsbWUU7YM4DJ02UbEP4vDz8PhZKxHisHKpg0J9EIeJ6wVU6YM45ttz7fd8TDjimGz/Vc//CEIcwfbH5I84ZtJdad1nOSCOadTX+N/f39N+E1MRxxz9yjgciGMGdRnJsRyR0t5QNsQxSj0bycsgjlGNyyCOIb3LIA49dRmF8MyhMVJG/keNI+JwVagMbisa6tmoVQZxiK1TBnHILFUGcQioy6iLB1Jz5R41+vxpxed/aPWr1C2j/G3F50eG1iyjdhw+PzK0bBmF4zi/ZuqreIXFr1lIyQfS/D8vVPpRo/ADqdvPC6lno0cZxW4rO3/QQ31RT6l/kTZlVIpDfbUU1K/VqYwycUivlvTjp2xGPwUeSHVXWvdZI5rNRoHlGLnGis9VfMqmXxkF4hg8dNHFFn3wqcHfZFoFbiuDR7/zku/8sHODv73MCsQxPto3L/zND1hTjTgc+tBpPBsFnjkm3tqn/6V77zKKxWGxH+obSvsy6sUxbsoX+lcoo2Qc4xfG51uEGijzQDrx4WPw35ser7OKknGMP3yorVNGydvKkf918n/FWFWXY+N5tTxfK4nacbj1sWAZtW8rgfeXRZRfDof7y5qz0WQ5TPtYtoxWcVg8f6xcRrc45vaxeBkN45jbx+KaPJBOx2z0XI7x8aCMTdvlUF9g9Sf20zYO3X5QxqnOcej6wFHzOER9MBvf9I9jZx+UcW6JOG72QRk/uv/5P3e0FfDt283J4oq7pz9fdiV8vLza/eLYPL+/GR3FKrcVKBAHLiIOBMVhdzuE9QNH56+tYJz5bYXxsGN9tuZxoC7iQNADqcND07Ks7yl+D6QO72QpPufJbQWhtxVuLnP5zIbfbYU+ZnErwzsO0y8hrsCzjIA46EPNuYyYOOhDwb+MsDjoQySkjMg46GOnqDKC46CPmwLLOByMv4d0P77b9JvYLDZZ/oY0w1nkkeQ0bL/7XGfZFUnSxFHGODZLJZIti03eOE61DCVnEKdqxIEQWR5IkRBx4CLiAHFAjuUAywE5lgMsB+RYDrAckGM5wHJAjuUAywE5lgMsB+RYDrAckGM5wHJAjuUAywE5lgMsB+RYDrAckGM5wHJA7j+WF2DE0dm/HgAAAABJRU5ErkJggg==">
+<title>Chore Chart</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    background: #FFF6E9;
+    color: #3A3242;
+    font-family: -apple-system, "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-user-select: none; user-select: none;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+  input, textarea { -webkit-user-select: text; user-select: text; font-family: inherit; }
+  #app { max-width: 1100px; margin: 0 auto; padding: 18px 18px 90px; }
+
+  /* Header */
+  .top { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; margin-bottom: 18px; }
+  .day { font-size: 40px; font-weight: 800; line-height: 1.1; }
+  .date { font-size: 22px; color: #8A7F8F; font-weight: 600; margin-top: 4px; }
+  .btn {
+    border: 0; border-radius: 18px; padding: 14px 20px; font-size: 20px; font-weight: 700;
+    background: #FFFFFF; color: #3A3242; box-shadow: 0 3px 0 rgba(58,50,66,0.12);
+    cursor: pointer; font-family: inherit;
+  }
+  .btn:active { -webkit-transform: translateY(2px); transform: translateY(2px); box-shadow: 0 1px 0 rgba(58,50,66,0.12); }
+  .btn.primary { background: #6C5CE7; color: #fff; }
+  .btn.danger { background: #FFE3E3; color: #C0392B; }
+  .btn.small { padding: 8px 12px; font-size: 16px; border-radius: 12px; }
+  .btn[disabled] { opacity: 0.35; }
+
+  /* Chore grid */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-gap: 18px; }
+  @media (orientation: portrait) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 500px) { .grid { grid-template-columns: repeat(2, 1fr); grid-gap: 12px; } .day { font-size: 30px; } }
+  .tile {
+    position: relative; border: 0; border-radius: 32px; padding: 18px 12px 16px;
+    min-height: 230px; width: 100%;
+    display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
+    -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center;
+    box-shadow: 0 6px 0 rgba(58,50,66,0.15); cursor: pointer; font-family: inherit; color: #3A3242;
+    overflow: visible;
+  }
+  .tile:active { -webkit-transform: translateY(4px); transform: translateY(4px); box-shadow: 0 2px 0 rgba(58,50,66,0.15); }
+  .tile .emoji { font-size: 88px; line-height: 1; }
+  .tile .pic { display: block; width: 170px; height: 142px; }
+  .tile .pic svg { width: 100%; height: 100%; }
+  .mini { display: inline-block; width: 44px; height: 37px; vertical-align: middle; margin-right: 8px; }
+  .mini svg { width: 100%; height: 100%; }
+  @media (max-width: 500px) { .tile .pic { width: 120px; height: 100px; } }
+  .tile .label { font-size: 21px; font-weight: 700; margin-top: 12px; text-align: center; line-height: 1.2; }
+  .tile .count {
+    position: absolute; top: 10px; right: 12px; min-width: 46px; height: 46px; border-radius: 23px;
+    background: #fff; font-size: 22px; font-weight: 800; line-height: 46px; text-align: center; padding: 0 8px;
+    box-shadow: 0 2px 0 rgba(58,50,66,0.15);
+  }
+  .tile.done .count { background: #2ECC71; color: #fff; }
+  .tile.pop { -webkit-animation: pop 0.45s ease; animation: pop 0.45s ease; }
+  @-webkit-keyframes pop { 0%{-webkit-transform:scale(1)} 35%{-webkit-transform:scale(1.08)} 65%{-webkit-transform:scale(0.96)} 100%{-webkit-transform:scale(1)} }
+  @keyframes pop { 0%{transform:scale(1)} 35%{transform:scale(1.08)} 65%{transform:scale(0.96)} 100%{transform:scale(1)} }
+
+  .burst { position: fixed; font-size: 40px; pointer-events: none; z-index: 50; -webkit-animation: fly 0.9s ease-out forwards; animation: fly 0.9s ease-out forwards; }
+  @-webkit-keyframes fly { 0%{opacity:1;-webkit-transform:translate(0,0) scale(0.6)} 100%{opacity:0;-webkit-transform:translate(var(--dx),var(--dy)) scale(1.3)} }
+  @keyframes fly { 0%{opacity:1;transform:translate(0,0) scale(0.6)} 100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3)} }
+
+  /* Undo bar */
+  #undo {
+    position: fixed; left: 50%; bottom: 22px; -webkit-transform: translateX(-50%); transform: translateX(-50%);
+    background: #3A3242; color: #fff; border-radius: 20px; padding: 10px 10px 10px 20px; font-size: 18px;
+    display: none; -webkit-align-items: center; align-items: center; z-index: 40; white-space: nowrap;
+  }
+  #undo.show { display: -webkit-flex; display: flex; }
+  #undo .btn { margin-left: 14px; background: #FFD166; color: #3A3242; padding: 8px 14px; font-size: 17px; }
+
+  /* Gear */
+  #gear {
+    position: fixed; right: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 22px; border: 0;
+    background: rgba(255,255,255,0.7); font-size: 22px; color: #B8AFBE; z-index: 30; font-family: inherit;
+  }
+  #gear.holding { background: #FFD166; color: #3A3242; }
+  #hint { position: fixed; right: 66px; bottom: 22px; font-size: 14px; color: #8A7F8F; display: none; z-index: 30; }
+
+  /* Week view */
+  .weeknav { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; margin-bottom: 14px; }
+  .weeknav .title { font-size: 24px; font-weight: 800; text-align: center; -webkit-flex: 1; flex: 1; }
+  .card { background: #fff; border-radius: 24px; padding: 14px; box-shadow: 0 4px 0 rgba(58,50,66,0.08); margin-bottom: 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 19px; }
+  th, td { padding: 10px 6px; text-align: center; }
+  th { font-size: 15px; color: #8A7F8F; font-weight: 700; }
+  td.name { text-align: left; font-weight: 700; white-space: nowrap; }
+  td.name .e { font-size: 26px; vertical-align: middle; margin-right: 6px; }
+  tr + tr td { border-top: 1px solid #F1EAF3; }
+  .todaycol { background: #FFF4CC; }
+  td.total, th.total { font-weight: 800; background: #F1EEFF; }
+  td.last, th.last { color: #8A7F8F; }
+  .up { color: #27AE60; font-weight: 800; }
+  .down { color: #E74C3C; font-weight: 800; }
+  .same { color: #8A7F8F; font-weight: 800; }
+  tr.sum td { font-weight: 800; border-top: 2px solid #E4DCE8; }
+  .summary { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-gap: 14px; margin-bottom: 18px; }
+  .stat { background: #fff; border-radius: 22px; padding: 16px; text-align: center; box-shadow: 0 4px 0 rgba(58,50,66,0.08); }
+  .stat .n { font-size: 40px; font-weight: 800; }
+  .stat .l { font-size: 15px; color: #8A7F8F; font-weight: 700; }
+
+  /* Settings */
+  h2 { font-size: 22px; margin: 6px 0 12px; }
+  .row { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 8px 0; }
+  .row + .row { border-top: 1px solid #F1EAF3; }
+  .row > * { margin-right: 8px; }
+  .row > *:last-child { margin-right: 0; }
+  .in { border: 2px solid #E4DCE8; border-radius: 12px; padding: 8px 10px; font-size: 18px; background: #FFFDF9; }
+  .in.emo { width: 64px; text-align: center; font-size: 26px; }
+  .in.nm { -webkit-flex: 1; flex: 1; min-width: 80px; }
+  .tcount { font-weight: 800; min-width: 28px; text-align: center; font-size: 18px; }
+  .muted { color: #8A7F8F; font-size: 15px; }
+  textarea.in { width: 100%; height: 110px; font-size: 13px; font-family: Menlo, monospace; }
+  .spacer { height: 10px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="undo"><span id="undoText"></span><button class="btn" id="undoBtn">Undo</button></div>
+<button id="gear" aria-label="Parent settings">⚙︎</button>
+<div id="hint">Hold to open</div>
+
+<script>
+(function () {
+  var KEY = 'choreTracker.v1';
+  var COLORS = ['#FFD6E0', '#C8F0E0', '#D6E4FF', '#FFE8B8', '#E6D9FF', '#CFF3FF', '#FFDCC8', '#E2F5C4', '#F9D9F2'];
+  var DAYNAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var SHORTM = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var BURSTS = ['⭐', '🌟', '✨', '🎉', '💖'];
+
+
+  var INK = '#3A3242', SKIN = '#FFD9B3';
+  function kid(x, y) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="9" fill="' + SKIN + '" stroke="' + INK + '" stroke-width="3"/>' +
+      '<circle cx="' + (x - 3) + '" cy="' + (y - 1) + '" r="1.3" fill="' + INK + '"/><circle cx="' + (x + 3) + '" cy="' + (y - 1) + '" r="1.3" fill="' + INK + '"/>' +
+      '<path d="M' + (x - 4) + ' ' + (y + 3) + ' Q' + x + ' ' + (y + 7) + ' ' + (x + 4) + ' ' + (y + 3) + '" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/>';
+  }
+  function lines(pts) { return '<path d="' + pts + '" fill="none" stroke="' + INK + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function svg(inner) { return '<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">' + inner + '</svg>'; }
+  var PICS = {
+    bed: svg(
+      '<rect x="6" y="34" width="9" height="52" rx="3" fill="#8B5E3C"/>' +
+      '<rect x="6" y="60" width="74" height="14" rx="3" fill="#8B5E3C"/>' +
+      '<rect x="72" y="72" width="7" height="14" fill="#8B5E3C"/><rect x="8" y="72" width="7" height="14" fill="#8B5E3C"/>' +
+      '<rect x="14" y="50" width="66" height="14" rx="5" fill="#4A90E2" stroke="' + INK + '" stroke-width="2"/>' +
+      '<ellipse cx="26" cy="47" rx="10" ry="6" fill="#fff" stroke="' + INK + '" stroke-width="2"/>' +
+      kid(98, 26) + lines('M98 35 L98 62 M98 62 L90 86 M98 62 L106 86 M98 42 L80 52 M98 46 L82 57')),
+    clothes: svg(
+      '<rect x="8" y="24" width="52" height="66" rx="4" fill="#C98B5A" stroke="' + INK + '" stroke-width="2"/>' +
+      '<rect x="12" y="58" width="44" height="14" rx="2" fill="#B07546"/><rect x="12" y="74" width="44" height="12" rx="2" fill="#B07546"/>' +
+      '<rect x="6" y="34" width="56" height="18" rx="2" fill="#D9A273" stroke="' + INK + '" stroke-width="2"/>' +
+      '<circle cx="34" cy="65" r="2" fill="' + INK + '"/><circle cx="34" cy="80" r="2" fill="' + INK + '"/>' +
+      '<rect x="18" y="28" width="16" height="10" rx="2" fill="#FF8FAB"/><rect x="36" y="28" width="16" height="10" rx="2" fill="#7ED6A5"/>' +
+      '<rect x="58" y="34" width="20" height="10" rx="2" fill="#5DADE2" stroke="' + INK + '" stroke-width="2"/>' +
+      kid(96, 26) + lines('M96 35 L96 62 M96 62 L88 86 M96 62 L104 86 M96 42 L78 40 M96 46 L78 44')),
+    laundry: svg(
+      '<path d="M54 50 L98 50 L92 92 L60 92 Z" fill="#E8C07D" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M57 62 L95 62 M58 74 L94 74 M59 84 L93 84" stroke="#C99A4E" stroke-width="2"/>' +
+      '<path d="M60 50 Q66 40 74 50 Z" fill="#FF8FAB"/><path d="M74 50 Q82 38 90 50 Z" fill="#7ED6A5"/>' +
+      '<path d="M66 24 L66 34 Q66 38 72 38 L76 38 L76 34 L70 34 L70 24 Z" fill="#5DADE2" stroke="' + INK + '" stroke-width="2"/>' +
+      '<path d="M72 42 L72 46 M78 40 L80 44" stroke="#8A7F8F" stroke-width="2" stroke-linecap="round"/>' +
+      kid(24, 26) + lines('M24 35 L24 62 M24 62 L16 86 M24 62 L32 86 M24 42 L44 32 L62 26 M24 46 L12 56')),
+    sink: svg(
+      '<path d="M54 54 L54 28 Q54 20 62 20 L70 20 Q76 20 76 28 L76 34" fill="none" stroke="#8C9BA5" stroke-width="6" stroke-linecap="round"/>' +
+      '<rect x="4" y="54" width="112" height="8" rx="3" fill="#B0BEC5"/>' +
+      '<path d="M16 62 L104 62 Q100 94 60 94 Q20 94 16 62 Z" fill="#E3F2FD" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="28" y="60" width="32" height="20" rx="4" fill="#E74C3C" stroke="' + INK + '" stroke-width="2"/>' +
+      '<path d="M37 60 L37 54 L51 54 L51 60" fill="none" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect x="68" y="42" width="14" height="36" rx="5" fill="#3498DB" stroke="' + INK + '" stroke-width="2"/>' +
+      '<rect x="70" y="36" width="10" height="7" rx="2" fill="#2C3E50"/>' +
+      '<circle cx="92" cy="70" r="4" fill="#fff" stroke="#9CC9E8" stroke-width="2"/><circle cx="22" cy="48" r="3" fill="#fff" stroke="#9CC9E8" stroke-width="2"/><circle cx="96" cy="46" r="3" fill="#fff" stroke="#9CC9E8" stroke-width="2"/>'),
+    school: svg(
+      '<circle cx="36" cy="38" r="28" fill="#fff" stroke="' + INK + '" stroke-width="4"/>' +
+      '<path d="M36 14 L36 19 M60 38 L55 38 M36 62 L36 57 M12 38 L17 38" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M36 38 L25 46 M36 38 L17 38" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M36 38 L17 38" stroke="#E74C3C" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="36" cy="38" r="3" fill="' + INK + '"/>' +
+      '<text x="36" y="90" text-anchor="middle" font-size="20" font-weight="800" fill="' + INK + '" font-family="-apple-system, Helvetica, Arial, sans-serif">7:45</text>' +
+      '<rect x="99" y="36" width="15" height="22" rx="4" fill="#E74C3C" stroke="' + INK + '" stroke-width="2"/>' +
+      kid(92, 24) + lines('M92 33 L92 60 M92 60 L84 86 M92 60 L100 86 M92 40 L78 50 M92 40 L100 38')),
+    shower: svg(
+      '<path d="M100 4 L100 14 Q100 18 94 18 L74 18" fill="none" stroke="#8C9BA5" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M62 16 L78 12 L80 24 L64 26 Z" fill="#B0BEC5" stroke="' + INK + '" stroke-width="2"/>' +
+      '<path d="M58 32 L52 44 M66 32 L62 42 M74 30 L74 40 M82 30 L86 42 M62 50 L58 58 M86 50 L90 58 M50 62 L46 70 M90 66 L94 74" stroke="#4FA9E8" stroke-width="3" stroke-linecap="round"/>' +
+      kid(70, 48) + lines('M70 57 L70 80 M70 80 L62 98 M70 80 L78 98 M70 63 L56 54 M70 63 L84 54') +
+      '<circle cx="40" cy="80" r="5" fill="#fff" stroke="#9CC9E8" stroke-width="2"/><circle cx="32" cy="70" r="3" fill="#fff" stroke="#9CC9E8" stroke-width="2"/><circle cx="100" cy="84" r="4" fill="#fff" stroke="#9CC9E8" stroke-width="2"/>')
+  };
+  var DEFAULT_PICS = { c1: 'bed', c2: 'clothes', c3: 'laundry', c4: 'sink', c5: 'school', c6: 'shower' };
+  function picHTML(c) {
+    if (c.pic && PICS[c.pic]) return '<span class="pic">' + PICS[c.pic] + '</span>';
+    return '<span class="emoji">' + esc(c.emoji) + '</span>';
+  }
+  function miniHTML(c) {
+    if (c.pic && PICS[c.pic]) return '<span class="mini">' + PICS[c.pic] + '</span>';
+    return '<span class="e">' + esc(c.emoji) + '</span>';
+  }
+
+  var state = null;
+  var view = 'today';
+  var weekStart = null;
+  var currentDay = null;
+  var lastTap = null;
+  var undoTimer = null;
+  var app = document.getElementById('app');
+
+  function defaults() {
+    return {
+      chores: [
+        { id: 'c1', pic: 'bed', emoji: '🛏️', name: 'Make your bed', archived: false },
+        { id: 'c2', pic: 'clothes', emoji: '👕', name: 'Put your clothes away', archived: false },
+        { id: 'c3', pic: 'laundry', emoji: '🧺', name: 'Dirty clothes in the laundry', archived: false },
+        { id: 'c4', pic: 'sink', emoji: '🍱', name: 'Lunchbox & water bottle in the sink', archived: false },
+        { id: 'c5', pic: 'school', emoji: '🎒', name: 'Ready for school by 7:45', archived: false },
+        { id: 'c6', pic: 'shower', emoji: '🚿', name: 'Shower without a fuss', archived: false }
+      ],
+      tallies: {},
+      nextId: 7
+    };
+  }
+
+  function load() {
+    try {
+      var s = localStorage.getItem(KEY);
+      if (s) state = JSON.parse(s);
+    } catch (e) { state = null; }
+    if (!state || !state.chores || !state.tallies) state = defaults();
+    for (var i = 0; i < state.chores.length; i++) { var ch = state.chores[i]; if (ch.pic === undefined && DEFAULT_PICS[ch.id]) ch.pic = DEFAULT_PICS[ch.id]; }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function keyOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function mondayOf(d) { return addDays(d, -((d.getDay() + 6) % 7)); }
+  function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function count(dayKey, id) { var t = state.tallies[dayKey]; return (t && t[id]) ? t[id] : 0; }
+  function setCount(dayKey, id, n) {
+    if (!state.tallies[dayKey]) state.tallies[dayKey] = {};
+    if (n <= 0) delete state.tallies[dayKey][id]; else state.tallies[dayKey][id] = n;
+    save();
+  }
+  function findChore(id) { for (var i = 0; i < state.chores.length; i++) if (state.chores[i].id === id) return state.chores[i]; return null; }
+  function active() { var a = []; for (var i = 0; i < state.chores.length; i++) if (!state.chores[i].archived) a.push(state.chores[i]); return a; }
+  function weekTotal(start, id) { var t = 0; for (var i = 0; i < 7; i++) t += count(keyOf(addDays(start, i)), id); return t; }
+
+  /* ---------- Today ---------- */
+  function renderToday() {
+    var d = today();
+    var k = keyOf(d);
+    var html = '<div class="top"><div><div class="day">' + DAYNAMES[d.getDay()] + '</div>' +
+      '<div class="date">' + MONTHS[d.getMonth()] + ' ' + d.getDate() + '</div></div>' +
+      '<button class="btn primary" data-act="week">📅 This Week</button></div><div class="grid">';
+    var list = active();
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      var n = count(k, c.id);
+      var colorIdx = 0;
+      for (var j = 0; j < state.chores.length; j++) if (state.chores[j].id === c.id) colorIdx = j;
+      html += '<button class="tile' + (n > 0 ? ' done' : '') + '" data-tap="' + c.id + '" style="background:' + COLORS[colorIdx % COLORS.length] + '">' +
+        picHTML(c) + '<span class="label">' + esc(c.name) + '</span></button>';
+    }
+    html += '</div>';
+    if (!list.length) html += '<p class="muted" style="text-align:center;margin-top:40px">No chores yet. Hold the ⚙︎ button to add some.</p>';
+    app.innerHTML = html;
+  }
+
+  function tap(id, el) {
+    var k = keyOf(today());
+    setCount(k, id, count(k, id) + 1);
+    lastTap = { day: k, id: id };
+    var rect = el.getBoundingClientRect();
+    renderToday();
+    var fresh = app.querySelector('[data-tap="' + id + '"]');
+    if (fresh) {
+      fresh.className += ' pop';
+    }
+    burst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    showUndo(findChore(id));
+  }
+
+  function burst(x, y) {
+    for (var i = 0; i < 8; i++) {
+      var s = document.createElement('div');
+      s.className = 'burst';
+      s.textContent = BURSTS[i % BURSTS.length];
+      var ang = (Math.PI * 2 * i) / 8;
+      var dist = 110 + Math.random() * 50;
+      s.style.left = (x - 20) + 'px';
+      s.style.top = (y - 20) + 'px';
+      s.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      s.style.setProperty('--dy', Math.round(Math.sin(ang) * dist) + 'px');
+      document.body.appendChild(s);
+      (function (node) { setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 950); })(s);
+    }
+  }
+
+  function showUndo(c) {
+    var bar = document.getElementById('undo');
+    document.getElementById('undoText').textContent = 'Great job! ' + (c ? c.emoji : '');
+    bar.className = 'show';
+    clearTimeout(undoTimer);
+    undoTimer = setTimeout(hideUndo, 6000);
+  }
+  function hideUndo() { document.getElementById('undo').className = ''; lastTap = null; }
+
+  document.getElementById('undoBtn').addEventListener('click', function () {
+    if (lastTap) {
+      setCount(lastTap.day, lastTap.id, count(lastTap.day, lastTap.id) - 1);
+      if (view === 'today') renderToday();
+    }
+    hideUndo();
+  });
+
+  /* ---------- Week ---------- */
+  function renderWeek() {
+    var t = today();
+    var thisMon = mondayOf(t);
+    if (!weekStart) weekStart = thisMon;
+    var prevStart = addDays(weekStart, -7);
+    var end = addDays(weekStart, 6);
+    var isCurrent = keyOf(weekStart) === keyOf(thisMon);
+    var title = isCurrent ? 'This Week' : (SHORTM[weekStart.getMonth()] + ' ' + weekStart.getDate() + ' – ' + SHORTM[end.getMonth()] + ' ' + end.getDate());
+
+    // chores to show: active ones, plus removed ones with history in either week
+    var rows = [];
+    for (var i = 0; i < state.chores.length; i++) {
+      var c = state.chores[i];
+      if (!c.archived || weekTotal(weekStart, c.id) > 0 || weekTotal(prevStart, c.id) > 0) rows.push(c);
+    }
+
+    var tk = keyOf(t);
+    var html = '<div class="weeknav"><button class="btn" data-act="today">← Today</button>' +
+      '<div class="title">' + title + '</div><span style="width:110px"></span></div>' +
+      '<div class="weeknav"><button class="btn" data-act="prev">◀ Earlier</button>' +
+      '<span class="muted">' + (isCurrent ? '' : 'Week of ' + MONTHS[weekStart.getMonth()] + ' ' + weekStart.getDate()) + '</span>' +
+      '<button class="btn" data-act="next"' + (isCurrent ? ' disabled' : '') + '>Later ▶</button></div>';
+
+    var grand = 0, grandPrev = 0, daysWithAny = 0;
+    for (var dd = 0; dd < 7; dd++) {
+      var dk = keyOf(addDays(weekStart, dd)); var any = false;
+      for (var r = 0; r < rows.length; r++) { var v = count(dk, rows[r].id); grand += v; if (v) any = true; }
+      if (any) daysWithAny++;
+    }
+    for (var r2 = 0; r2 < rows.length; r2++) grandPrev += weekTotal(prevStart, rows[r2].id);
+
+    html += '<div class="summary">' +
+      '<div class="stat"><div class="n">' + grand + '</div><div class="l">Chores done</div></div>' +
+      '<div class="stat"><div class="n">' + grandPrev + '</div><div class="l">Week before</div></div>' +
+      '<div class="stat"><div class="n">' + daysWithAny + '/7</div><div class="l">Days with chores</div></div></div>';
+
+    html += '<div class="card"><table><tr><th></th>';
+    var labels = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+    for (var h = 0; h < 7; h++) {
+      var hd = addDays(weekStart, h);
+      html += '<th class="' + (keyOf(hd) === tk ? 'todaycol' : '') + '">' + labels[h] + '<br>' + hd.getDate() + '</th>';
+    }
+    html += '<th class="total">Total</th><th class="last">Week<br>before</th><th></th></tr>';
+
+    for (var x = 0; x < rows.length; x++) {
+      var ch = rows[x];
+      html += '<tr><td class="name">' + miniHTML(ch) + esc(ch.name) + (ch.archived ? ' <span class="muted">(removed)</span>' : '') + '</td>';
+      for (var y = 0; y < 7; y++) {
+        var dy = addDays(weekStart, y); var n = count(keyOf(dy), ch.id);
+        html += '<td class="' + (keyOf(dy) === tk ? 'todaycol' : '') + '">' + (n ? n : '·') + '</td>';
+      }
+      var tot = weekTotal(weekStart, ch.id), prev = weekTotal(prevStart, ch.id);
+      html += '<td class="total">' + tot + '</td><td class="last">' + prev + '</td><td>' + arrow(tot, prev) + '</td></tr>';
+    }
+    html += '<tr class="sum"><td class="name">All chores</td>';
+    for (var z = 0; z < 7; z++) {
+      var zk = keyOf(addDays(weekStart, z)); var s = 0;
+      for (var q = 0; q < rows.length; q++) s += count(zk, rows[q].id);
+      html += '<td class="' + (zk === tk ? 'todaycol' : '') + '">' + s + '</td>';
+    }
+    html += '<td class="total">' + grand + '</td><td class="last">' + grandPrev + '</td><td>' + arrow(grand, grandPrev) + '</td></tr></table></div>';
+    app.innerHTML = html;
+  }
+  function arrow(a, b) {
+    if (a > b) return '<span class="up">▲' + (a - b) + '</span>';
+    if (a < b) return '<span class="down">▼' + (b - a) + '</span>';
+    return '<span class="same">=</span>';
+  }
+
+  /* ---------- Settings ---------- */
+  function renderSettings() {
+    var k = keyOf(today());
+    var html = '<div class="top"><div class="day" style="font-size:30px">Parent Settings</div>' +
+      '<button class="btn primary" data-act="today">Done</button></div>';
+
+    html += '<div class="card"><h2>Chores</h2><p class="muted" style="margin-top:-6px">Tap the picture box to change the emoji. Use − / + to fix today\'s count.</p>';
+    var list = active();
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      html += '<div class="row">' + (c.pic && PICS[c.pic] ? '<span class="mini" style="margin:0">' + PICS[c.pic] + '</span>' : '') +
+        '<input class="in emo" data-emo="' + c.id + '" value="' + esc(c.emoji) + '">' +
+        '<input class="in nm" data-name="' + c.id + '" value="' + esc(c.name) + '">' +
+        '<button class="btn small" data-up="' + c.id + '"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+        '<button class="btn small" data-down="' + c.id + '"' + (i === list.length - 1 ? ' disabled' : '') + '>↓</button>' +
+        '<button class="btn small" data-minus="' + c.id + '">−</button><span class="tcount">' + count(k, c.id) + '</span>' +
+        '<button class="btn small" data-plus="' + c.id + '">+</button>' +
+        '<button class="btn small danger" data-remove="' + c.id + '">Remove</button></div>';
+    }
+    html += '<div class="spacer"></div><div class="row"><input class="in emo" id="newEmo" placeholder="🙂">' +
+      '<input class="in nm" id="newName" placeholder="New chore name">' +
+      '<button class="btn small primary" data-act="add">Add</button></div></div>';
+
+    var removed = [];
+    for (var j = 0; j < state.chores.length; j++) if (state.chores[j].archived) removed.push(state.chores[j]);
+    if (removed.length) {
+      html += '<div class="card"><h2>Removed chores</h2><p class="muted" style="margin-top:-6px">Their history is kept in the weekly totals.</p>';
+      for (var r = 0; r < removed.length; r++) {
+        html += '<div class="row"><span style="font-size:26px">' + esc(removed[r].emoji) + '</span><span style="flex:1;-webkit-flex:1">' + esc(removed[r].name) + '</span>' +
+          '<button class="btn small" data-restore="' + removed[r].id + '">Bring back</button></div>';
+      }
+      html += '</div>';
+    }
+
+    html += '<div class="card"><h2>Backup</h2>' +
+      '<p class="muted" style="margin-top:-6px">Tallies live only in Safari on this iPad. Clearing Safari\'s website data erases them, so back up now and then.</p>' +
+      '<button class="btn" data-act="export">⬇︎ Export backup</button>' +
+      '<div class="spacer"></div><textarea class="in" id="backupText" placeholder="Backup text appears here after Export. To restore, paste a backup here and tap Import."></textarea>' +
+      '<div class="spacer"></div><button class="btn" data-act="import">⬆︎ Import from text above</button> ' +
+      '<label class="btn" style="display:inline-block">📄 Import from file<input type="file" id="fileIn" accept=".json,application/json,text/plain" style="display:none"></label></div>';
+
+    app.innerHTML = html;
+    var fi = document.getElementById('fileIn');
+    if (fi) fi.addEventListener('change', function () {
+      if (!fi.files || !fi.files[0]) return;
+      var rd = new FileReader();
+      rd.onload = function () { doImport(String(rd.result)); };
+      rd.readAsText(fi.files[0]);
+    });
+  }
+
+  function move(id, dir) {
+    var idx = -1, i;
+    for (i = 0; i < state.chores.length; i++) if (state.chores[i].id === id) idx = i;
+    var j = idx + dir;
+    while (j >= 0 && j < state.chores.length && state.chores[j].archived) j += dir;
+    if (idx < 0 || j < 0 || j >= state.chores.length) return;
+    var tmp = state.chores[idx]; state.chores[idx] = state.chores[j]; state.chores[j] = tmp;
+    save(); renderSettings();
+  }
+
+  function doExport() {
+    var json = JSON.stringify(state);
+    var ta = document.getElementById('backupText');
+    if (ta) ta.value = json;
+    try {
+      var blob = new Blob([json], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'chores-backup-' + keyOf(today()) + '.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    } catch (e) {}
+  }
+
+  function doImport(text) {
+    var data;
+    try { data = JSON.parse(text); } catch (e) { alert('That backup could not be read.'); return; }
+    if (!data || !data.chores || !data.tallies) { alert('That does not look like a chore backup.'); return; }
+    if (!confirm('Replace everything on this iPad with this backup?')) return;
+    state = data; if (!state.nextId) state.nextId = state.chores.length + 1;
+    save(); renderSettings(); alert('Backup restored.');
+  }
+
+  /* ---------- Events ---------- */
+  app.addEventListener('click', function (e) {
+    var el = e.target;
+    while (el && el !== app && !(el.getAttribute && (el.getAttribute('data-tap') || el.getAttribute('data-act') ||
+      el.getAttribute('data-up') || el.getAttribute('data-down') || el.getAttribute('data-remove') ||
+      el.getAttribute('data-restore') || el.getAttribute('data-plus') || el.getAttribute('data-minus')))) el = el.parentNode;
+    if (!el || el === app) return;
+    if (el.disabled) return;
+    var k = keyOf(today());
+    var a;
+    if ((a = el.getAttribute('data-tap'))) { tap(a, el); return; }
+    if ((a = el.getAttribute('data-up'))) { move(a, -1); return; }
+    if ((a = el.getAttribute('data-down'))) { move(a, 1); return; }
+    if ((a = el.getAttribute('data-plus'))) { setCount(k, a, count(k, a) + 1); renderSettings(); return; }
+    if ((a = el.getAttribute('data-minus'))) { setCount(k, a, count(k, a) - 1); renderSettings(); return; }
+    if ((a = el.getAttribute('data-remove'))) {
+      var c = findChore(a);
+      if (c && confirm('Remove "' + c.name + '"? Its history stays in the weekly totals.')) { c.archived = true; save(); renderSettings(); }
+      return;
+    }
+    if ((a = el.getAttribute('data-restore'))) { var rc = findChore(a); if (rc) { rc.archived = false; save(); renderSettings(); } return; }
+    a = el.getAttribute('data-act');
+    if (a === 'week') { view = 'week'; weekStart = mondayOf(today()); hideUndo(); render(); }
+    else if (a === 'today') { view = 'today'; render(); }
+    else if (a === 'prev') { weekStart = addDays(weekStart, -7); render(); }
+    else if (a === 'next') { weekStart = addDays(weekStart, 7); render(); }
+    else if (a === 'add') {
+      var nm = document.getElementById('newName').value.replace(/^\s+|\s+$/g, '');
+      var em = document.getElementById('newEmo').value.replace(/^\s+|\s+$/g, '') || '⭐';
+      if (!nm) { alert('Type a name for the new chore.'); return; }
+      state.chores.push({ id: 'c' + (state.nextId++), emoji: em, name: nm, archived: false });
+      save(); renderSettings();
+    }
+    else if (a === 'export') doExport();
+    else if (a === 'import') { var t = document.getElementById('backupText').value; if (t) doImport(t); }
+  });
+
+  app.addEventListener('change', function (e) {
+    var el = e.target, id;
+    if ((id = el.getAttribute('data-name'))) { var c = findChore(id); if (c && el.value.replace(/\s/g, '')) { c.name = el.value; save(); } }
+    if ((id = el.getAttribute('data-emo'))) { var c2 = findChore(id); if (c2 && el.value.replace(/\s/g, '')) { c2.emoji = el.value; c2.pic = null; save(); renderSettings(); } }
+  });
+
+  // Gear: must be held for 1.5 seconds so a kid can't wander in
+  var gear = document.getElementById('gear'), hint = document.getElementById('hint'), holdTimer = null, hintTimer = null;
+  function holdStart(e) {
+    if (e) e.preventDefault();
+    gear.className = 'holding';
+    holdTimer = setTimeout(function () { gear.className = ''; holdTimer = null; view = 'settings'; hideUndo(); render(); }, 1500);
+  }
+  function holdEnd() {
+    if (holdTimer) {
+      clearTimeout(holdTimer); holdTimer = null;
+      hint.style.display = 'block'; clearTimeout(hintTimer);
+      hintTimer = setTimeout(function () { hint.style.display = 'none'; }, 1500);
+    }
+    gear.className = '';
+  }
+  gear.addEventListener('touchstart', holdStart);
+  gear.addEventListener('touchend', holdEnd);
+  gear.addEventListener('touchcancel', holdEnd);
+  gear.addEventListener('mousedown', holdStart);
+  gear.addEventListener('mouseup', holdEnd);
+  gear.addEventListener('mouseleave', holdEnd);
+
+  function render() {
+    gear.style.display = view === 'settings' ? 'none' : 'block';
+    if (view === 'week') renderWeek();
+    else if (view === 'settings') renderSettings();
+    else renderToday();
+    window.scrollTo(0, 0);
+  }
+
+  // New day starts automatically at midnight
+  function checkDay() {
+    var k = keyOf(today());
+    if (k !== currentDay) { currentDay = k; if (view === 'today') renderToday(); if (view === 'week') { weekStart = null; renderWeek(); } }
+  }
+  setInterval(checkDay, 30000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) checkDay(); });
+
+  load();
+  currentDay = keyOf(today());
+  save();
+  render();
+})();
+</script>
+</body>
+</html>
