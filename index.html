@@ -144,9 +144,17 @@
   var BURSTS = ['⭐', '🌟', '✨', '🎉', '💖'];
 
 
-  var INK = '#3A3242', SKIN = '#FFD9B3';
+  var INK = '#3A3242', SKIN = '#FFD9B3', HAIR = '#7A4A2A';
   function kid(x, y) {
-    return '<circle cx="' + x + '" cy="' + y + '" r="9" fill="' + SKIN + '" stroke="' + INK + '" stroke-width="3"/>' +
+    // long hair: drawn behind the head, falling past the shoulders
+    var back = '<path d="M' + (x - 11) + ' ' + (y + 19) + ' Q' + (x - 14) + ' ' + (y - 3) + ' ' + x + ' ' + (y - 13) +
+      ' Q' + (x + 14) + ' ' + (y - 3) + ' ' + (x + 11) + ' ' + (y + 19) + ' Q' + (x + 7) + ' ' + (y + 21) + ' ' + (x + 5) + ' ' + (y + 15) +
+      ' L' + (x - 5) + ' ' + (y + 15) + ' Q' + (x - 7) + ' ' + (y + 21) + ' ' + (x - 11) + ' ' + (y + 19) + ' Z" fill="' + HAIR + '" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>';
+    // bangs: drawn over the top of the head
+    var bangs = '<path d="M' + (x - 9) + ' ' + (y - 2) + ' Q' + (x - 9) + ' ' + (y - 11) + ' ' + x + ' ' + (y - 11) +
+      ' Q' + (x + 9) + ' ' + (y - 11) + ' ' + (x + 9) + ' ' + (y - 2) + ' Q' + (x + 4) + ' ' + (y - 6) + ' ' + x + ' ' + (y - 5) +
+      ' Q' + (x - 4) + ' ' + (y - 6) + ' ' + (x - 9) + ' ' + (y - 2) + ' Z" fill="' + HAIR + '"/>';
+    return back + '<circle cx="' + x + '" cy="' + y + '" r="9" fill="' + SKIN + '" stroke="' + INK + '" stroke-width="3"/>' + bangs +
       '<circle cx="' + (x - 3) + '" cy="' + (y - 1) + '" r="1.3" fill="' + INK + '"/><circle cx="' + (x + 3) + '" cy="' + (y - 1) + '" r="1.3" fill="' + INK + '"/>' +
       '<path d="M' + (x - 4) + ' ' + (y + 3) + ' Q' + x + ' ' + (y + 7) + ' ' + (x + 4) + ' ' + (y + 3) + '" fill="none" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/>';
   }
